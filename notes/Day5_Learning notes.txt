@@ -1,0 +1,37 @@
+RAG: 
+
+https://www.pinecone.io/learn/retrieval-augmented-generation/
+https://www.pinecone.io/learn/chunking-strategies/
+
+
+after a model is trained, this data is frozen at a specific point in time, the “cutoff”. This cutoff creates a knowledge gap, leading them to generate plausible but incorrect responses when asked about recent developments.
+
+Additionally, models don’t always distinguish between what they know vs what they don’t know, sounding confident even when incomplete, inaccurate, or irrelevant. Hallucinations can produce unwanted behaviors and even be dangerous.
+
+Retrieval-augmented generation can address these limitations.
+
+RAG: 
+four core components:
+Ingestion: authoritative data like company proprietary data is loaded into a data source, like a Pinecone vector database
+Retrieval: relevant data is retrieved from an external data source based on a user query
+Augmentation: the retrieved data and the user query are combined into a prompt to provide the model with context for the generation step
+Generation: the model generates output from the augmented prompt, using the context to drive a more accurate and relevant response.
+
+RAG provides the following benefits:
+
+Access to real-time data and proprietary or domain-specific data: bring in knowledge relevant to your situation - current events, news, social media, customer data, proprietary data
+Builds trust: more relevant and accurate results are more likely to earn trust and source citations allow human review
+More control: control over which sources are used, real-time data access, authorization to data, guardrails/safety/compliance, traceability/source citations, retrieval strategies, cost, tune each component independently of the others
+Cost-effective compared to alternatives like training/re-training your own model, fine-tuning, or stuffing the context window: foundation models are costly to produce and require specialized knowledge to create, as is fine-tuning; the larger the context sent to the model, the higher the cost
+
+agents are now orchestrators of the core RAG components to:
+
+construct more effective queries
+access additional retrieval tools
+evaluate the accuracy and relevance of the retrieved context
+apply reasoning to validate retrieved information, to trust or discard it.
+
+RAG itself is just one optimization, but there are others like query rewriting, chunk expansion, knowledge graphs and more.
+
+
+Document embeddings are precomputed once during ingestion because they encode the semantic meaning of static content and enable efficient indexed retrieval. Query embeddings are generated per request because each query represents a unique semantic intent that must be compared dynamically against stored document vectors to retrieve relevant context.

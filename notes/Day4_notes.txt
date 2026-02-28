@@ -1,0 +1,72 @@
+Q1:What happens when context is too long?
+A1:
+When context is too long:
+
+Hard cutoff
+Tokens beyond the context window are silently dropped.
+
+Attention dilution
+Even within the window, important information competes with irrelevant tokens.
+
+Cost & latency blow-up
+
+Degraded relevance, not guaranteed hallucination
+
+Important correction:
+
+Hallucination is not caused by long context directly — it is caused by missing or weakly attended relevant facts.
+
+Q2:What happens when context is irrelevant?
+A2: If the context window is irrelevant, LLM still tries to understand the context first. This might lead to wrong answers. If the query by user is not relevant to the context, the answers returned/generated might be correct. It's always better to close the context window if not relevant.
+
+One key correction:
+
+“LLM still tries to understand the context first”
+
+LLMs do not “understand” context hierarchically. They:
+
+Attend to all tokens probabilistically
+
+Weight tokens based on proximity and pattern relevance
+
+Irrelevant context:
+
+Competes with relevant tokens
+
+Causes plausible but wrong answers
+
+Makes outputs less predictable
+
+Increases confidence in incorrect responses
+
+⚠️ Important:
+Closing context is not enough — retrieval must be selective, not binary
+
+Q3: Why “just increasing context window” fails?
+A3: There is still a limit upto which the context window size can grow. If the increased context window size is met, LLM can still loose context or hallucinate to give incorrect response.
+Attention is O(n²) in many architectures
+Bigger window ≠ better reasoning
+
+Signal-to-noise ratio collapses
+
+Cost increases linearly, value does not
+
+Retrieval precision still matters
+
+Models are not trained equally across full window
+
+Bigger context increases recall, but destroys precision.
+
+Q4: What happens when retrieval returns wrong chunks?
+A4: Since LLM is instructed to always refer to the context of RAG first, the response generated will not be correct. It is very important that the context documents added to RAG are clear, concise and optimized for better results.
+Wrong retrieval causes:
+
+Confident wrong answers
+
+False grounding
+
+High user trust in incorrect outputs
+
+Silent failure
+This is worse than hallucination without RAG.
+RAG increases confidence — when retrieval is wrong, confidence becomes a liability.

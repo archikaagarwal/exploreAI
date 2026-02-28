@@ -1,0 +1,91 @@
+Q- Why in-memory vectors eventually fail?
+A- Memory limits
+
+RAM cannot hold millions of high-dimensional vectors
+
+Search complexity
+
+Naive cosine similarity is O(N)
+
+Latency grows linearly with data size
+
+Lack of indexing
+
+No ANN (Approximate Nearest Neighbor)
+
+No persistence
+
+Restart = data loss
+
+No concurrency guarantees
+
+No observability, backups, or scaling
+
+
+Q - When a vector DB becomes mandatory?
+A - A vector DB becomes mandatory when:
+
+Vector count grows beyond tens of thousands
+
+You require sub-second semantic retrieval
+
+You need persistent storage
+
+You need metadata filtering
+
+You need concurrent queries
+
+You cannot afford O(N) scans
+
+Q- What Pinecone gives you beyond cosine similarity?
+A- Pinecone provides:
+
+ANN indexing (HNSW / IVF / PQ)
+
+Horizontal scaling
+
+Low-latency retrieval at scale
+
+Metadata filtering
+
+Replication & durability
+
+Operational reliability
+
+Managed infrastructure
+
+
+Q- What are the tradeoffs between:
+
+System	Best For	Tradeoffs
+Pinecone	Managed production RAG	Cost, vendor lock-in
+FAISS	Fast local ANN	No persistence, no filtering
+Weaviate	Schema + vector DB	More complex ops
+pgvector	Small / hybrid workloads	Slower ANN, limited scale
+
+FAISS is a library. Pinecone & Weaviate are systems.
+
+Q- At what dataset size does a vector DB become necessary?
+A - A vector DB becomes necessary based on vector count, not raw size:
+
+~10k vectors → in-memory OK
+
+~50k–100k vectors → borderline
+
+>100k vectors → vector DB recommended
+
+Millions → vector DB mandatory
+
+Q - Why do vector DBs store metadata with embeddings?
+A - Metadat can also be queried and the results is more aligned, refined and limited to the required info only.
+Metadata enables:
+
+Filtering before similarity search
+
+Structured constraints (doc type, source, user)
+
+Multi-tenant systems
+
+Hybrid search (keyword + vector)
+
+Explainability & debugging

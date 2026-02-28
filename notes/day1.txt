@@ -1,0 +1,20 @@
+What each part of the RAG pipeline does (index, retrieve, generate).
+Data Loading: Read text data from a file.
+Chunking: Split the text into manageable chunks.
+Embedding Simulation: Create simple numerical representations (simulated embeddings). This embeds chunk into vectordb like pinecone.
+Semantic Search (Similarity): Implement a basic similarity calculation. I have implemented a cosine function for similarity search.
+Response Generation (Placeholder): Use a simple string concatenation as a placeholder for LLM response. The attached pdf states that the user query along with embedded data search, is together quried to generate result.
+Evaluation (Basic String Matching): Evaluate the generated response against a known answer.
+
+How embeddings are used for similarity search.
+Two similar meaning words are present close to each other, so that when the user queries, similar meaning words are also considered. So For any user query, similar words results are also printed. Eg. if the user search for taxi service, it would be closer to taxi apps like uber.
+
+What vector storage is and why it’s needed.
+Vector storage stores tokens such that more similar meaning words are closer to each other. This is required to handle the NL queries from the user. Eg. the user might ask how to make eggs, which can also be similar to how to make omlettes.
+
+What a “prompt with context” looks like.
+Eg for the example attached in pdf:
+Based on this Oracle JET documentation:\n\n${context}\n\nAnswer this question: ${question}\n\nFormat your answer with:\n- Clear bullet points for key information\n- Bold text for important terms\n- Numbered lists for steps or sequences\n- Short paragraphs separated by blank lines`,
+
+Why RAG reduces hallucination.
+RAG gives context which might be missing earlier. this saves time/money to retrain model, or give proprietary information. Now that the model has data, it doesnt hallucinates to generate information, hence less hallucination

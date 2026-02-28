@@ -1,0 +1,117 @@
+Q1. Why do we evaluate retrieval separately from generation?
+Correct Answer
+
+Because generation quality is limited by retrieval quality.
+
+If retrieval fails:
+
+Even the best model will hallucinate
+
+Generation metrics become meaningless
+
+Therefore:
+
+Retrieval is evaluated before generation
+
+Generation is evaluated assuming retrieval is correct
+
+One-line version
+
+You cannot evaluate answers if the model never saw the right context.
+
+Q2. What is Recall@K and why is it more important than Precision@K in RAG?
+Recall@K
+
+Measures:
+
+“Did we retrieve the correct chunk at all in top-K results?”
+
+Formula:
+
+Recall@K = relevant_chunks_retrieved / total_relevant_chunks
+
+Why Recall matters more
+
+LLM can ignore irrelevant chunks
+
+But it cannot answer if the right chunk is missing
+
+False positives are recoverable
+
+False negatives are fatal
+
+Trainer summary
+
+In RAG, missing the right context is worse than retrieving extra context.
+
+
+Q3. What is MRR and why is it useful?
+MRR (Mean Reciprocal Rank)
+
+Measures:
+
+“How high does the correct chunk appear in results?”
+
+Formula:
+
+MRR = average(1 / rank_of_first_correct_chunk)
+
+Why it matters
+
+Rank 1 → model focuses on it
+
+Rank 7 → model may ignore it
+
+Higher rank = higher influence
+
+Trainer insight
+
+RAG is attention-based — position matters.
+
+Q4. What is hallucination in RAG terms (not generic LLM terms)?
+Correct definition
+
+In RAG, hallucination is:
+
+Any statement not supported by retrieved context.
+
+Even if it is factually correct externally, it is still hallucination.
+
+This is critical
+
+RAG systems require:
+
+Grounded answers
+
+Not “generally correct” answers
+
+What is faithfulness / groundedness?
+Faithfulness
+
+Measures:
+
+Whether every claim in the answer is supported by retrieved context.
+
+Checks:
+
+Sentence → matching source chunk
+
+Claim → evidence existence
+
+Why this matters
+
+Prevents confident fabrication
+
+Required for enterprise systems
+
+Mandatory for regulated domains
+
+How do you know if retrieval returned the right chunks?
+
+What is context recall vs context precision?
+
+How would you detect false grounding?
+
+Why model answers can look “good” but be wrong?
+
+What metrics would you log in production?

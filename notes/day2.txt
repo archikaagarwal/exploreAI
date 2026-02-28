@@ -1,0 +1,6 @@
+- What is a token?
+Answer: Token is a word, sub-word, special characters sent/returned when talking to LLM. Each token costs something. This is a way to evaluate the amount spent on each query.
+- Why LLMs hallucinate?
+Answer: There can be prompt injection via file attached, image or encoded data. They can also hallucinate when end user forces LLM to to say incorrect things. There can be prompt injects in the URL accessed by the 
+- Why retrieval matters?
+if it's about rag, it's to context, more accurate answers and usecase specific gpt
